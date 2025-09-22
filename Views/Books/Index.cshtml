@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Book>
+@section Styles {
+    <link rel="stylesheet" href="~/css/index.css" />
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Thêm sách mới</a>
+</p>
+
+<table>
+<thead>
+    <tr>
+        <th>Ảnh</th>
+        <th>Tên sách</th>
+        <th>Tác giả</th>
+        <th>Năm xuất bản</th>
+        <th>Số lượng</th>
+        <th>Hành động</th>
+    </tr>
+</thead>
+
+<tbody>
+    @foreach (var book in Model)
+    {
+        <tr>
+            <td>
+                <img src="@book.ImageUrl" alt="@book.Name" width="100" />
+            </td>
+            <td>@book.Name</td>
+            <td>@book.Author</td>
+            <td>@book.Year</td>
+            <td>@book.Quantity</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning">Sửa</a>
+                <form asp-action="Delete" asp-route-id="@book.Id" method="post" style="display:inline" 
+                      onsubmit="return confirm('Bạn có chắc muốn xóa sách này?');">
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    }
+</tbody>
+
+
+</table>
